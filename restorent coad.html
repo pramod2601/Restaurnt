@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Delicious Bites — Premium Template</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Feather icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    :root{
+      /* Light theme defaults */
+      --bg: #fff;
+      --card: #f7f9fb;
+      --muted: #546174;
+      --accent: #ff6347;
+      --accent-2: #ff9a76;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --text: #0b1220;
+      --hero-overlay: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.1));
+      --btn-gradient: linear-gradient(90deg,var(--accent),var(--accent-2));
+      --ease: 300ms cubic-bezier(.2,.9,.2,1);
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    [data-theme="dark"]{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #ff4a37;
+      --accent-2: #ff8766;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      --text: #e7eef8;
+      --hero-overlay: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+      --btn-gradient: linear-gradient(90deg,var(--accent),var(--accent-2));
+      --card-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+    a {color:inherit}
+    img {display:block;max-width:100%}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:120;backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));border-bottom:1px solid var(--glass-2)}
+    .nav-wrap{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--btn-gradient);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    .brand h1{font-size:18px;margin:0;font-weight:800}
+    nav a{color:var(--text);text-decoration:none;margin:0 10px;font-weight:600;opacity:0.95}
+    .controls{display:flex;align-items:center;gap:10px}
+
+    /* Hero */
+    .hero{position:relative;height:72vh;min-height:480px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .hero .bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transform:scale(1.03);transition:transform 10s linear}
+    .hero:hover .bg{transform:scale(1.05)}
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--hero-overlay)}
+    .hero-inner{position:relative;z-index:6;max-width:1100px;padding:40px;color:var(--text);text-align:center}
+    .hero h2{font-size:46px;line-height:1;margin:0 0 12px;font-weight:800;letter-spacing:-0.6px;opacity:0;transform:translateY(18px);animation:enter .7s .12s forwards}
+    .hero p{margin:0 auto 18px;max-width:760px;color:var(--muted);opacity:0;transform:translateY(18px);animation:enter .7s .24s forwards}
+    @keyframes enter {to{opacity:1;transform:none}}
+    .hero .cta{display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:12px;background:var(--btn-gradient);color:#fff;font-weight:700;box-shadow:var(--card-shadow);cursor:pointer;border:0;transition:transform var(--ease),box-shadow var(--ease)}
+    .hero .cta:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,0.18)}
+    .hero .cta.secondary{background:transparent;border:1px solid var(--glass-2);color:var(--text);padding:10px 18px}
+    .chips{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:12px;color:var(--text);font-weight:600;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,0.06);transition:all var(--ease)}
+    .chip:hover{background:var(--btn-gradient);color:#fff;transform:translateY(-4px)}
+
+    /* Layout */
+    .container{max-width:1200px;margin:0 auto;padding:36px 20px}
+    section{margin-bottom:40px}
+
+    /* Controls */
+    .controls-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+    .left-ctrl{display:flex;gap:12px;align-items:center}
+    .search{display:inline-flex;align-items:center;background:var(--card);padding:10px;border-radius:12px;gap:8px;border:1px solid var(--glass-2)}
+    .search input{background:transparent;border:0;color:var(--text);outline:none;width:220px}
+    .cats{display:flex;gap:8px;flex-wrap:wrap}
+    .cat-btn{padding:8px 12px;border-radius:999px;border:1px solid var(--glass-2);background:transparent;color:var(--text);cursor:pointer;font-weight:600;transition:all var(--ease)}
+    .cat-btn.active{background:var(--btn-gradient);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+    .cat-btn:hover{transform:translateY(-3px)}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.hero h2{font-size:34px}.hero p{font-size:15px}}
+
+    /* Card */
+    .card{background:var(--card);border-radius:14px;padding:0;overflow:hidden;border:1px solid var(--glass-2);box-shadow:var(--card-shadow);transition:transform var(--ease),box-shadow var(--ease)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(0,0,0,0.12)}
+    .card img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+    .card:hover img{transform:scale(1.06)}
+    .meta{padding:14px}
+    .meta h3{margin:0 0 6px;font-size:18px}
+    .meta p{margin:0;color:var(--muted);font-size:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .price{font-weight:800;color:var(--accent)}
+    .rating{background:var(--glass);padding:6px 8px;border-radius:8px;font-weight:700;color:var(--accent)}
+
+    /* Gallery */
+    .gallery{position:relative;border-radius:14px;overflow:hidden}
+    .gallery img{width:100%;height:420px;object-fit:cover;transition:opacity .45s ease,transform .8s ease}
+    .gallery .controls{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 12px}
+    .btn-ghost{background:var(--glass);border:0;color:var(--text);padding:10px 14px;border-radius:999px;cursor:pointer;transition:all var(--ease)}
+    .btn-ghost:hover{transform:translateY(-3px);background:var(--btn-gradient);color:#fff}
+
+    /* Reviews */
+    .reviews{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:6px}
+    .review{min-width:300px;background:var(--card);padding:16px;border-radius:12px;border:1px solid var(--glass-2);transition:transform var(--ease)}
+    .review h4{margin:0 0 6px}
+    .stars{color:var(--accent);font-weight:800}
+
+    /* Reserve form */
+    .reserve-wrap{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media(max-width:960px){.reserve-wrap{grid-template-columns:1fr}}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--glass-2);background:transparent;color:var(--text);outline:none;transition:box-shadow var(--ease),border-color var(--ease)}
+    textarea{min-height:120px;resize:vertical}
+    .btn{background:var(--btn-gradient);border:0;color:#fff;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:800;transition:transform var(--ease),box-shadow var(--ease)}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(0,0,0,0.14)}
+
+    /* Footer */
+    footer{padding:40px 20px;color:var(--muted);border-top:1px solid var(--glass-2)}
+    .ft-grid{display:flex;gap:24px;justify-content:space-between;max-width:1200px;margin:0 auto}
+
+    /* small */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body data-theme="light">
+
+  <!-- NAV -->
+  <header>
+    <div class="nav-wrap" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">DB</div>
+        <div>
+          <h1>Delicious Bites</h1>
+          <div class="muted" style="font-size:12px">Rourkela — Fresh & Flavorful</div>
+        </div>
+      </div>
+
+      <nav class="center" style="flex:1">
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+
+      <div class="controls">
+        <button id="themeToggle" aria-pressed="false" title="Toggle theme" style="background:transparent;border:0;color:var(--text);cursor:pointer;font-weight:700">🌙</button>
+        <button class="btn" id="quickReserve">Reserve</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=2000&q=80" alt="Restaurant interior">
+    <div class="hero-inner">
+      <h2>Delicious Bites — Taste the Difference</h2>
+      <p>Chef-crafted recipes, high-quality ingredients and warm ambience. Reserve a table now or browse our menu.</p>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+        <button class="cta" id="heroReserve" aria-label="Book a table">Book a Table</button>
+        <a href="#menu" class="cta secondary" role="button">Explore Menu</a>
+      </div>
+
+      <div class="chips" style="margin-top:18px">
+        <div class="chip">⏰ 11:00 AM - 11:00 PM</div>
+        <div class="chip">📍 Rourkela, Odisha</div>
+        <div class="chip">📞 +91 6207479006</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="container" id="main">
+    <!-- MENU -->
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title" style="margin:0 0 12px">Our Menu</h2>
+
+      <div class="controls-row">
+        <div class="left-ctrl">
+          <div class="search" role="search" aria-label="Search dishes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35"></path><circle cx="11" cy="11" r="6"></circle></svg>
+            <input id="searchInput" placeholder="Search dishes, e.g., biryani" aria-label="Search dishes"/>
+          </div>
+
+          <div class="cats" id="catBtns" aria-hidden="false">
+            <!-- buttons -->
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="cat-btn" id="resetFilters">Reset</button>
+          <button class="btn" id="openOrderDemo">Order Demo</button>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+      <div class="grid" id="menuGrid" aria-live="polite">
+        <!-- menu cards -->
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <div class="gallery" style="margin-top:12px">
+        <img id="galleryImg" src="" alt="Gallery image" />
+        <div class="controls">
+          <button class="btn-ghost" id="prevSlide" aria-label="Previous image">◀</button>
+          <button class="btn-ghost" id="nextSlide" aria-label="Next image">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">What Guests Say</h2>
+      <div class="reviews" id="reviewsWrap" style="margin-top:12px" aria-live="polite">
+        <!-- reviews -->
+      </div>
+    </section>
+
+    <!-- RESERVE -->
+    <section id="reserve" aria-labelledby="reserve-title">
+      <h2 id="reserve-title">Reserve a Table</h2>
+      <div class="reserve-wrap" style="margin-top:12px">
+        <div>
+          <form id="reservationForm" aria-label="Reservation form">
+            <div style="display:flex;gap:12px;margin-bottom:12px">
+              <input type="text" name="name" id="r_name" placeholder="Your name" required aria-required="true" />
+              <input type="tel" name="phone" id="r_phone" placeholder="Phone (with country code or without)" required aria-required="true" />
+            </div>
+
+            <div style="display:flex;gap:12px;margin-bottom:12px">
+              <input type="email" name="email" id="r_email" placeholder="Email (optional)" />
+              <select id="r_guests" name="guests" aria-label="Number of guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+              </select>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-bottom:12px">
+              <input type="date" id="r_date" required />
+              <input type="time" id="r_time" required />
+            </div>
+
+            <textarea id="r_msg" placeholder="Any special request (optional)"></textarea>
+
+            <div style="display:flex;gap:12px;margin-top:12px">
+              <button class="btn" type="submit" id="reserveSubmit">Send via WhatsApp</button>
+              <button class="cat-btn" type="button" id="sendEmailCopy">Also send email (optional)</button>
+            </div>
+
+            <div style="margin-top:10px" class="muted">After clicking WhatsApp, a new tab will open with the message pre-filled. Click Send to send booking on WhatsApp.</div>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card" style="padding:14px">
+            <h3 style="margin-top:0">Find Us</h3>
+            <p class="muted">Rourkela, Odisha — walk-in & reservation</p>
+            <div style="height:12px"></div>
+            <div style="border-radius:10px;overflow:hidden">
+              <iframe title="Rourkela map" src="https://www.google.com/maps?q=Rourkela%2C%20Odisha&z=13&output=embed" style="width:100%;height:220px;border:0"></iframe>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <div style="font-weight:800;color:var(--accent)">📞</div><div>+91 6207479006</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div style="font-weight:800">Delicious Bites</div>
+        <div class="muted" style="margin-top:6px">Fresh. Flavorful. Unforgettable.</div>
+      </div>
+      <div>
+        <div style="font-weight:700">Hours</div>
+        <div class="muted">Mon - Sun: 11:00 AM - 11:00 PM</div>
+      </div>
+      <div>
+        <div style="font-weight:700">Contact</div>
+        <div class="muted">+91 6207479006</div>
+        <div class="muted">Rourkela, Odisha</div>
+      </div>
+      <div>
+        <div style="font-weight:700">Follow Us</div>
+        <div class="muted">Instagram | Facebook | X</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:18px;color:var(--muted)">© <span id="year"></span> Delicious Bites. All rights reserved.</div>
+  </footer>
+
+  <script>
+  /***************************************
+   * Config
+   ***************************************/
+  const WHATSAPP_NUMBER = '916207479006'; // use country code without + (India)
+  const FORMSPREE_ID = ''; // e.g. 'xayvlxyz' — leave blank to disable email copy
+
+  /***************************************
+   * Data
+   ***************************************/
+  const MENU = [
+    {id:'m1',name:'Paneer Butter Masala',price:250,cat:'Main Course',img:'https://images.unsplash.com/photo-1604908177522-4017ff073b97?auto=format&fit=crop&w=1200&q=80',desc:'Creamy tomato gravy, soft paneer.'},
+    {id:'m2',name:'Chicken Biryani',price:299,cat:'Main Course',img:'https://images.unsplash.com/photo-1576402187878-974f70c890a5?auto=format&fit=crop&w=1200&q=80',desc:'Aromatic basmati rice and tender chicken.'},
+    {id:'m3',name:'Margherita Pizza',price:289,cat:'Pizza',img:'https://images.unsplash.com/photo-1548366086-7a88f8b5cfb2?auto=format&fit=crop&w=1200&q=80',desc:'Tomato, basil & mozzarella.'},
+    {id:'m4',name:'Tandoori Chicken',price:349,cat:'Starters',img:'https://images.unsplash.com/photo-1617692855027-b7b5ff9c9b76?auto=format&fit=crop&w=1200&q=80',desc:'Smoky, char-grilled goodness.'},
+    {id:'m5',name:'Gulab Jamun',price:129,cat:'Desserts',img:'https://images.unsplash.com/photo-1631452180519-1a6b88a3d502?auto=format&fit=crop&w=1200&q=80',desc:'Sweet and syrupy.'},
+    {id:'m6',name:'Masala Dosa',price:159,cat:'South Indian',img:'https://images.unsplash.com/photo-1604908554028-5a328160d79b?auto=format&fit=crop&w=1200&q=80',desc:'Crisp dosa with spiced potato.'}
+  ];
+
+  const GALLERY = [
+    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80',
+    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
+    'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1600&q=80'
+  ];
+
+  const REVIEWS = [
+    {name:'Aarav',text:'Food was phenomenal — flavors on point!',stars:5},
+    {name:'Ishita',text:'Lovely ambience and quick service.',stars:5},
+    {name:'Rahul',text:'Great biryani and desserts.',stars:4},
+    {name:'Meera',text:'Paneer was super creamy and delicious.',stars:5}
+  ];
+
+  /***************************************
+   * Utilities: DOM refs
+   ***************************************/
+  const menuGrid = document.getElementById('menuGrid');
+  const catBtnsWrap = document.getElementById('catBtns');
+  const galleryImg = document.getElementById('galleryImg');
+  const reviewsWrap = document.getElementById('reviewsWrap');
+
+  /***************************************
+   * Theme + dynamic gradients
+   ***************************************/
+  const themeBtn = document.getElementById('themeToggle');
+  function updateGradients(theme) {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.style.setProperty('--accent','#ff4a37');
+      root.style.setProperty('--accent-2','#ff8766');
+      root.style.setProperty('--btn-gradient','linear-gradient(90deg,#ff4a37,#ff8766)');
+      root.style.setProperty('--card-shadow','0 14px 40px rgba(0,0,0,0.25)');
+    } else {
+      root.style.setProperty('--accent','#ff6347');
+      root.style.setProperty('--accent-2','#ff9a76');
+      root.style.setProperty('--btn-gradient','linear-gradient(90deg,#ff6347,#ff9a76)');
+      root.style.setProperty('--card-shadow','0 10px 30px rgba(0,0,0,0.06)');
+    }
+    // apply to CSS variable used by components
+    root.style.setProperty('--btn-gradient', getComputedStyle(root).getPropertyValue('--btn-gradient'));
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const cur = document.body.getAttribute('data-theme') || 'light';
+    const next = cur === 'light' ? 'dark' : 'light';
+    document.body.setAttribute('data-theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-pressed', next === 'dark');
+    localStorage.setItem('db_theme', next);
+    updateGradients(next);
+  });
+
+  // apply saved theme
+  const savedTheme = localStorage.getItem('db_theme') || 'light';
+  document.body.setAttribute('data-theme', savedTheme);
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-pressed', savedTheme === 'dark');
+  updateGradients(savedTheme);
+
+  /***************************************
+   * Menu render + filters + search
+   ***************************************/
+  const categories = ['All', ...Array.from(new Set(MENU.map(m=>m.cat)))];
+  let activeCat = 'All';
+  categories.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (idx===0 ? ' active' : '');
+    b.textContent = c;
+    b.onclick = () => {
+      document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      activeCat = c;
+      renderMenu();
+    };
+    catBtnsWrap.appendChild(b);
+  });
+
+  function renderMenu() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    menuGrid.innerHTML = '';
+    const filtered = MENU.filter(m=>{
+      const okCat = activeCat === 'All' || m.cat === activeCat;
+      const okQ = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    if (!filtered.length) {
+      menuGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted)">No items found</div>';
+      return;
+    }
+    filtered.forEach(m=>{
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <img loading="lazy" src="${m.img}" alt="${m.name}">
+        <div class="meta">
+          <h3>${m.name}</h3>
+          <p class="muted">${m.desc}</p>
+          <div class="price-row">
+            <div class="price">₹${m.price}</div>
+            <div class="rating" aria-hidden="true">${'★'.repeat(Math.min(5, Math.round(Math.random()*2)+3))}</div>
+          </div>
+        </div>
+      `;
+      menuGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById('searchInput').addEventListener('input', renderMenu);
+  document.getElementById('resetFilters').addEventListener('click', ()=>{
+    document.getElementById('searchInput').value = '';
+    activeCat = 'All';
+    document.querySelectorAll('.cat-btn').forEach((b,i)=> b.classList.toggle('active', i===0));
+    renderMenu();
+  });
+  renderMenu();
+
+  /***************************************
+   * Gallery slider
+   ***************************************/
+  let gIndex = 0;
+  function showGallery(i) {
+    gIndex = (i + GALLERY.length) % GALLERY.length;
+    const img = new Image();
+    img.src = GALLERY[gIndex];
+    img.onload = ()=> {
+      galleryImg.style.opacity = 0;
+      galleryImg.style.transform = 'scale(.995)';
+      setTimeout(()=> {
+        galleryImg.src = GALLERY[gIndex];
+        galleryImg.style.opacity = 1;
+        galleryImg.style.transform = 'none';
+      }, 300);
+    };
+  }
+  document.getElementById('prevSlide').addEventListener('click', ()=> showGallery(gIndex-1));
+  document.getElementById('nextSlide').addEventListener('click', ()=> showGallery(gIndex+1));
+  showGallery(0);
+  let galleryAuto = setInterval(()=> showGallery(gIndex+1), 4500);
+  document.querySelector('.gallery').addEventListener('mouseenter', ()=> clearInterval(galleryAuto));
+  document.querySelector('.gallery').addEventListener('mouseleave', ()=> galleryAuto = setInterval(()=> showGallery(gIndex+1), 4500));
+
+  /***************************************
+   * Reviews
+   ***************************************/
+  REVIEWS.forEach(r=>{
+    const node = document.createElement('div');
+    node.className = 'review';
+    node.innerHTML = `<h4>${r.name}</h4><div class="stars" aria-hidden="true">${'★'.repeat(r.stars)}</div><p class="muted">${r.text}</p>`;
+    reviewsWrap.appendChild(node);
+  });
+
+  // Auto-scroll reviews (loop)
+  let revPos = 0;
+  setInterval(()=> {
+    revPos = (revPos + 1) % REVIEWS.length;
+    reviewsWrap.scrollTo({left: revPos * 320, behavior: 'smooth'});
+  }, 3500);
+
+  /***************************************
+   * Reservation: WhatsApp + optional Formspree
+   ***************************************/
+  const reservationForm = document.getElementById('reservationForm');
+  reservationForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = document.getElementById('r_name').value.trim();
+    const phone = document.getElementById('r_phone').value.trim();
+    const email = document.getElementById('r_email').value.trim();
+    const guests = document.getElementById('r_guests').value;
+    const date = document.getElementById('r_date').value;
+    const time = document.getElementById('r_time').value;
+    const msg = document.getElementById('r_msg').value.trim() || '-';
+
+    if(!name || !phone || !date || !time){
+      alert('Please fill name, phone, date and time.');
+      return;
+    }
+
+    // Prepare WhatsApp text
+    const text = `📌 New Reservation%0A%0A👤 Name: ${encodeURIComponent(name)}%0A📞 Phone: ${encodeURIComponent(phone)}%0A📧 Email: ${encodeURIComponent(email || '-') }%0A👥 Guests: ${encodeURIComponent(guests)}%0A📅 Date: ${encodeURIComponent(date)}%0A⏰ Time: ${encodeURIComponent(time)}%0A📝 Note: ${encodeURIComponent(msg)}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+
+    // Optional: send to Formspree (fire & forget)
+    if(FORMSPREE_ID && FORMSPREE_ID.trim() !== '') {
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('phone', phone);
+      fd.append('email', email);
+      fd.append('guests', guests);
+      fd.append('date', date);
+      fd.append('time', time);
+      fd.append('message', msg);
+      fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {method:'POST', body:fd}).catch(()=>{/* ignore */});
+    }
+
+    reservationForm.reset();
+  });
+
+  document.getElementById('sendEmailCopy').addEventListener('click', ()=>{
+    if(!FORMSPREE_ID){ alert('Formspree ID not configured. Edit FORMSPREE_ID in the script to enable.'); return; }
+    const name = document.getElementById('r_name').value.trim();
+    const phone = document.getElementById('r_phone').value.trim();
+    if(!name || !phone){ alert('Please fill at least name and phone to send email copy.'); return; }
+    const email = document.getElementById('r_email').value.trim();
+    const guests = document.getElementById('r_guests').value;
+    const date = document.getElementById('r_date').value;
+    const time = document.getElementById('r_time').value;
+    const msg = document.getElementById('r_msg').value.trim() || '-';
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('phone', phone);
+    fd.append('email', email);
+    fd.append('guests', guests);
+    fd.append('date', date);
+    fd.append('time', time);
+    fd.append('message', msg);
+    fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {method:'POST', body:fd})
+      .then(()=> alert('Email copy sent (if Formspree configured).'))
+      .catch(()=> alert('Email send failed (check Formspree ID).'));
+  });
+
+  /***************************************
+   * Small UI wiring
+   ***************************************/
+  document.getElementById('heroReserve').addEventListener('click', ()=> document.querySelector('#reserve').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('quickReserve').addEventListener('click', ()=> document.querySelector('#reserve').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('openOrderDemo').addEventListener('click', ()=> alert('Online ordering demo — integrate payment/partner APIs (Razorpay/Stripe/Swiggy) for live orders.'));
+
+  // Fill year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Feather icons
+  feather.replace();
+
+  // keyboard: R to jump to reserve
+  window.addEventListener('keydown', (e)=> { if(e.key.toLowerCase()==='r') document.querySelector('#reserve').scrollIntoView({behavior:'smooth'}) });
+
+  </script>
+</body>
+</html>
